@@ -6,22 +6,21 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   namespace: bitroid-dev
-  name: ''
+  name: restapi
   annotations: {}
 spec:
   selector:
     matchLabels:
-      app: name
+      app: restapi
   replicas: 1
   template:
     metadata:
       labels:
-        app: name
+        app: restapi
     spec:
       containers:
         - name: container
-          image: >-
-            image-registry.openshift-image-registry.svc:5000/openshift/httpd:latest
+          image: 'podman pull quay.io/hemanth22/restapi:feature_logger'
           ports:
             - containerPort: 8080
               protocol: TCP
@@ -33,5 +32,4 @@ spec:
       maxSurge: 25%
       maxUnavailable: 25%
   paused: false
-
 ```
