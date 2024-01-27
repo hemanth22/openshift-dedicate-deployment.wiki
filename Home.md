@@ -1,0 +1,37 @@
+Welcome to the openshift-dedicate-deployment wiki!
+
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: bitroid-dev
+  name: ''
+  annotations: {}
+spec:
+  selector:
+    matchLabels:
+      app: name
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: name
+    spec:
+      containers:
+        - name: container
+          image: >-
+            image-registry.openshift-image-registry.svc:5000/openshift/httpd:latest
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          env: []
+      imagePullSecrets: []
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  paused: false
+
+```
